@@ -1,17 +1,31 @@
 ┌────────────────────────────────────────────────────────┐
+
 │             CLEAN NEXUS (INTERNAL SECURE ZONE)         │
+
 │  ┌─────────────────┐             ┌──────────────────┐  │
+
 │  │  Docker Proxy   │ ──────────> │  Docker Hosted   │  │
+
 │  │ (Local Cache)   │ (If Cache)  │(Verified Assets) │  │
+
 │  └────────┬────────┘             └────────▲─────────┘  │
+
 └───────────┼───────────────────────────────┼────────────┘
+
             │                               │
+
             │ (1) Cache MISS                │ (6) Push Verified Image
+
             ▼                               │     + Trivy Attestation
+
 ┌───────────────────────────────────────────┼────────────┐
+
 │         THE MIDDLE SECURE ZONE            │            │
+
 │                                           │            │
+
 │  ┌──────────────────────────────────────┐ │            │
+
 │  │     Intermediary Gateway Proxy       │ │            │
 │  │   (Pure Pass-Through Network Bridge) │ │            │
 │  └────────────────┬─────────────────────┘ │            │
